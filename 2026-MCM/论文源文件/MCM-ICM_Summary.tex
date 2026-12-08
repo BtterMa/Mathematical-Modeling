@@ -1,0 +1,839 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% MCM/ICM LaTeX Template %%
+%% 2026 MCM/ICM           %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[12pt]{article}
+\usepackage{geometry}
+\geometry{left=1in,right=0.75in,top=1in,bottom=1in}
+
+% Replace ABCDEF in the next line with your chosen problem
+% and replace 1111111 with your Team Control Number
+\newcommand{\Problem}{B}
+\newcommand{\Team}{[已隐去]}
+
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxmath} % must come after amsXXX
+%\usepackage{ctex}
+\usepackage{cite}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{booktabs}
+
+\usepackage[pdftex]{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{fmtcount}
+\lhead{Team \Team}
+\rhead{}
+\cfoot{}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}{Definition}
+
+\begin{document}
+\graphicspath{{.}}  % Place your graphic files in the same directory as your main document
+\DeclareGraphicsExtensions{.pdf, .jpg, .tif, .png}
+\thispagestyle{empty}
+\vspace*{-16ex}
+\centerline{\begin{tabular}{*3{c}}
+	\parbox[t]{0.3\linewidth}{\begin{center}\textbf{Problem Chosen}\\ \Large \textcolor{red}{\Problem}\end{center}}
+	& \parbox[t]{0.3\linewidth}{\begin{center}\textbf{2026\\ MCM/ICM\\ Summary Sheet}\end{center}}
+	& \parbox[t]{0.3\linewidth}{\begin{center}\textbf{Team Control Number}\\ \Large \textcolor{red}{\Team}\end{center}}	\\
+	\hline
+\end{tabular}}
+%%%%%%%%%%% Begin Summary %%%%%%%%%%%
+% Enter your summary here replacing the (red) text
+% Replace the text from here ...
+\begin{center}
+	\Large\textbf{Title} \\
+\end{center}
+
+\begin{center}
+	\textbf{Summary}
+\end{center}
+
+With increasing population growth and intensifying ecological pressures, deep space exploration and extraterrestrial colonization have become crucial strategies to alleviate Earth's resource constraints. This paper proposes a multi-objective dynamic scheduling optimization model for space elevator and rocket systems, specifically targeting the construction and maintenance of lunar colonies. It systematically investigates the optimal trade-off between total transportation costs, mission completion time, system stability, and environmental impact, providing a theoretical foundation for the establishment and sustainable operation of colonies.
+
+
+\textit{Regarding Question 1}: This paper abstracts the Earth-Moon material transportation process as a discrete dynamic resource scheduling system with time as the independent variable. By considering the evolving capabilities and costs of space elevators and traditional rockets alongside technological advancements and economies of scale, a multi-objective optimization model is constructed. The \textbf{\textit{NSGA-\uppercase\expandafter{\romannumeral2}}} algorithm is employed to obtain a Pareto solution set. The \textbf{\textit{Topsis}} decision method is employed to determine the optimal scheduling strategy. This ultimately identifies the optimal trade-off between economic cost and timeliness for the combined transport plan, which could be completed as early as \textbf{\textit{2149}} at a total cost of \textbf{\textit{46.0788 trillion dollars}}. The specific methodology and transport strategy are detailed in Section~\ref{q1}.
+
+\textit{Regarding Problem 2}: Building upon the ideal state model, we introduce \textit{\textbf{efficiency factors}} and \textit{\textbf{failure rates}} to establish a robust constraint system. This framework analyzes the impact of unstable factors on the system objective function. Combined with \textit{\textbf{sensitivity analysis}}, we quantify the effects of random disturbances on transportation completion time and total cost. Results indicate that under specified disturbance conditions, the system completion time is delayed to \textbf{\textit{2165}}, with cumulative transportation costs increasing to \textbf{\textit{$59.1613 trillion$}}.
+
+\textit{Regarding Problem Three}: Following completion of lunar colony infrastructure, the Earth-Moon transportation system enters the life support resupply phase. This study integrates growth models for water recycling and in-situ regeneration technologies to establish a dual-objective optimization model targeting minimized resupply duration and transportation costs. Based on this synergistic approach, water resource security is projected to be achieved by \textbf{\textit{2163}}, with a transported water volume of \textbf{\textit{6,396.9 thousand tons}} and cumulative total system costs of \textbf{\textit{291.608 billion dollars}}.
+
+\textit{Regarding Question 4}: We constructed a three-objective joint optimization model, quantitatively assessing the environmental impacts of multiple pollutants within the LCA framework to analyze the distribution of optimal solutions for the Earth-Moon transportation system under different energy structures and technological pathways. Results indicate that the joint scheduling mode exhibits the most balanced performance. By adjusting the capacity ratio between elevator and rocket transportation, it effectively suppresses environmental impacts while ensuring responsiveness. Further scenarios are detailed in Section~\ref{q4}.
+
+\textit{Regarding Question 5}: This paper proposes a phased adaptive operation strategy for the entire lifecycle of lunar colonies. It recommends establishing a three-dimensional development pathway centered on \textbf{\textit{“early rocket support capability, mid-to-long-term elevator-guided sustainable transition, and full-cycle environmental monitoring guided by \textit{LCA} and reliability metrics”}}, providing a systematic basis for multi-objective trade-offs and decision-making in colony development.
+
+\textbf{\textit{Keywords:}} \ Multi-Objective Optimization,\textit{NSGA-\uppercase\expandafter{\romannumeral2}},Robustness,In-situ Regeneration,\textit{LCA}
+
+
+\clearpage
+\pagestyle{fancy}
+% Uncomment the next line to generate a Table of Contents
+%\tableofcontents
+\newpage
+{\centering\tableofcontents}
+\setcounter{page}{1}
+\rhead{Page \thepage\ }
+
+\newpage
+
+\section{Introduction}
+
+	\subsection{Problem Background}
+	As Earth's population continues to grow and pressure on ecosystems intensifies, humanity's demand for extraterrestrial resources and sustainable living spaces becomes increasingly urgent. The development of extraterrestrial infrastructure not only expands the boundaries of human activity but also offers novel pathways to alleviate Earth's environmental pressures, drive technological innovation, and foster global economic cooperation~\cite{2024SpPol..7001636A}. Consequently, establishing large-scale, long-term operational lunar colonies has become a pivotal objective for human deep-space exploration and space settlement.
+	
+	In recent years, the high energy consumption, high costs, and environmental pollution associated with traditional rockets in deep-space transportation have become increasingly prominent. Despite continuous advancements in launch technology, challenges persist in long-term, large-scale material transportation, including limited transport capacity, low launch frequency, and potential failure risks. To overcome these bottlenecks, researchers propose an electrically powered, sustainably operated space elevator system as the core infrastructure for future interstellar logistics and transportation~\cite{EUBANKS201697}. This system utilizes a long cable extending from the ground to low Earth orbit to achieve low-energy, reusable cargo transport, significantly reducing deep-space transportation costs and decreasing reliance on conventional rockets.
+	Consequently, achieving a multi-objective trade-off balance among cost, time efficiency, system reliability, and environmental impact has become central to realizing large-scale lunar colonization. This paper establishes a quantitative transportation model and scheduling framework targeting the construction and maintenance of a 100,000-person lunar colony, providing scientific basis and decision support for the MCM organization to formulate long-term, sustainable deep-space transportation strategies.
+	
+	\begin{figure}[h]
+		\centering
+		\begin{subfigure}[b]{0.48\linewidth}
+			\centering
+			\includegraphics[width=\linewidth]{./photos/fJvawdG1I.jpeg}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[b]{0.48\linewidth}
+			\centering
+			\includegraphics[width=\linewidth, height=12.5em]{./photos/R.jpg}
+		\end{subfigure}
+		\caption{Space Elevator}
+		\label{fig:space_elevator}
+	\end{figure}
+	
+\vspace{-2em}
+\subsection{Problem Restatement}
+	Given the background information and constraints described in the problem statement, we need to address the following issues:
+	
+	\textbullet \ \ Transport 100 million metric tons of materials to the Moon under three distinct modes—“space elevator standalone mode,” “traditional rocket standalone mode,” and “elevator-rocket cooperative mode”—to complete the construction of a lunar colony capable of accommodating 100,000 people;
+	
+	\textbullet \ \ Analyze how the established mathematical model changes when the transportation system cannot maintain optimal operation due to external factors;
+	
+	\textbullet \ \ Investigate the water requirements for 100,000 people during the first year of full operation of the lunar colony, and calculate the additional costs and time required to ensure a continuous water supply for one year based on the established model;
+	
+	\textbullet \ \ Analyze the environmental impact of a 100,000-person lunar colony on Earth under various scenarios, and determine how to adjust model parameters and strategies to minimize environmental burden;
+	
+	\textbullet \ \ Draft a one-page proposal letter outlining an action plan for the \textit{MCM} agency regarding the construction and maintenance of a 100,000-person lunar colony;
+
+
+\subsection{Our work}
+
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=\linewidth]{./photos/flow.png}
+		\caption{Our Workflow Chart}
+		\label{fig:flow}
+	\end{figure}
+
+	This paper systematically investigates the operational efficiency, economic costs, material supply strategies, and environmental impact mechanisms of lunar transportation systems, focusing on the construction and long-term operational requirements of a 100,000-person lunar colony. The overall modeling process is summarized as follows:
+	
+	\textbullet \ \ Under ideal conditions, multi-objective scheduling models are constructed for “space elevator standalone mode,” “traditional rocket standalone mode,” and “elevator-rocket cooperative mode.” These models characterize the Pareto trade-off between material transport time and economic cost, and derive optimal material allocation strategies.
+	
+	\textbullet \ \ Building upon the aforementioned models, incorporate three imperfections—cable sway, elevator damage, and rocket launch failure—to establish a robust transportation optimization model. Quantitatively analyze the sensitivity characteristics of system completion time and total transportation cost to parameter variations;
+	
+	\textbullet \ \ For the long-term operational phase of the colony, a life support resupply model incorporating water recycling and in-situ regeneration mechanisms is constructed. Under the constraint of meeting one year's water demand, the model minimizes both resupply duration and total transportation cost;
+	
+	\textbullet \ \ Scenario combinations were designed with varying technological evolution paths and energy structure assumptions. The comprehensive performance of different scenarios in terms of transportation time, economic costs, and environmental impacts was compared. Based on this analysis, recommendations for transportation strategies and development pathways were proposed to support the construction and sustainable operation of future lunar colonies.
+
+
+\section{Assumptions}
+	To simplify this problem, the following fundamental assumptions are made in this paper:
+	
+	\textbullet \ \ \textbf{\textit{Assumption 1}} Unforeseeable external shocks such as catastrophic natural disasters or disruptive technological breakthroughs occurring during the construction period are disregarded.
+	
+	
+	\textbullet \ \ \textbf{\textit{Assumption 2}} The population of the lunar colony remains stable at \textit{100,000} throughout the study, disregarding scenarios involving large-scale migration or evacuation.
+	
+	\textbullet \ \ \textbf{\textit{Assumption 3}} All costs and values are expressed in constant US dollar terms relative to the base year, disregarding inflation and currency depreciation effects.
+	
+	
+	\textbullet \ \ \textbf{\textit{Assumption 4}} The effects of external imperfections on the model established in this paper are statistically independent of each other, and their combined impact can be modeled through multiplicative aggregation.
+	
+	\ \ \ \textbf{\textit{Justification}} External instability factors in the aerospace domain originate from different physical mechanisms and are typically treated as independent random events in engineering.
+	
+	\textbullet \ \ \textbf{\textit{Assumption 5}} Per capita water resources for residents can be uniformly represented by a mean value, disregarding short-term variations caused by individual behavior and seasonal fluctuations.
+	
+	\ \ \ \textbf{\textit{Justification}} Under large-scale population conditions, based on the law of large numbers, total demand exhibits highly smooth characteristics over time.
+
+\section{Notations}
+
+	The main symbols used and their definitions are shown in Table~\ref{table:ablation}. All other symbols are defined upon their first occurrence.
+
+	\begin{table*}[h]
+		\centering
+		\caption{Symbols and Definitions Used in This Paper}
+		\begin{tabular}{ccc}
+			\toprule
+			\textbf{\textit{Symbols}} & \textbf{\textit{Definitions}} & \textbf{\textit{Units}}\\
+			\midrule
+			$M$ & Total material demand & \textit{tons} \\
+			$N_{p}$ & Colony population size & -- \\
+			$N_{e}$ & Number of space elevator ports & -- \\
+			$\alpha_{e}, \alpha_{r}$ & Learning rate coefficients & -- \\
+			$C_{e}$ & Annual capacity per elevator port & \textit{tons/year} \\
+			$C_{r}$ & Annual rocket payload capacity & \textit{tons/year} \\
+			$x_{e}(t)$ & Elevator transport volume in year $t$ & \textit{tons/year} \\
+			$x_{r}(t)$ & Rocket transport volume in year $t$ & \textit{tons/year} \\
+			$W_{0}(t)$ & Annual water demand for $N_p$ population & \textit{tons/year} \\
+			$c_{e}(t)$ & Elevator unit transport cost in year $t$ & \textit{trillion} \\
+			$c_{r}(t)$ & Rocket unit transport cost in year $t$ & \textit{trillion} \\
+			$T_{s}$ & Start year of material delivery & \textit{year} \\
+			$T_{b}$ & Completion year of basic materials & \textit{year} \\
+			$T_{w}$ & Water supply phase duration & \textit{year} \\
+			\bottomrule
+		\end{tabular}
+		\label{table:ablation}
+	\end{table*}
+	
+
+
+\section{Model Preparation}
+	
+	\subsection{Question 1}
+	~\label{q1}
+	\vspace{-2.5em}
+	\subsubsection{Model Establishment}
+	\label{sec:ideal}
+	The construction of lunar colonies requires transporting a total of \textit{M} construction materials from Galaxy Port to the moon via the Vertex Anchor Point in the shortest possible time and at the lowest possible total cost. Considering technological advancements and system maturation effects, the annual transport capacity of the transportation system gradually increases over time~\cite{spacestats2026}, Meanwhile, unit transportation costs exhibit a decreasing trend due to economies of scale and learning curve effects~\cite{csis_launch_cost2022}.
+	
+	Based on the aforementioned characteristics, this paper models the Earth-Moon transportation problem as a time-constrained multi-objective dynamic resource scheduling problem. Specifically, it determines the optimal transportation strategy for each discrete time interval while satisfying the upper limit of the system's annual transport capacity and the cumulative transport demand constraints. This approach achieves a Pareto optimal trade-off between the two objectives: the system's total transportation cost and the completion time. Furthermore, we explicitly account for the uncertainty and nonlinear effects of the system's transport capacity over time. The \textit{NSGA-\uppercase\expandafter{\romannumeral2}} algorithm is employed to explore global optimization for scheduling strategies during the long-term, large-scale construction phase.
+	
+	\textit{Decision Variables}: Let the discrete time index be $t = [T_{s}, T_{b}]$. Define the decision variables:
+	\begin{equation}
+		x_{e}(t) \ge 0, \quad x_{r}(t) \ge 0
+	\end{equation}
+		
+	\textit{Objective Functions}: The system optimization objective vector is represented as follows:
+	\begin{equation}
+		J_{min} = \begin{bmatrix}
+			J_{c}, \ J_{t}
+		\end{bmatrix}^{T}
+	\end{equation}
+	Here, $J_{c}$ denotes the total transportation cost of the system, and $J_{t}$ denotes the completion time of the system.
+	
+	The objective function for total material transportation cost and time is defined as:
+	\begin{equation}
+		J_{c} = \sum_{t=T_{s}}^{T_{b}} (c_{e} \cdot x_{e}(t) + c_{r}(t) \cdot x_{r}(t)), \quad
+		J_{t} = min(T_{b} - T_{s})
+	\end{equation}
+	
+	\textit{Constraints}: The system must satisfy the cumulative transportation demand constraint:
+	\begin{equation}
+		\sum_{t=T_{s}}^{T_{b}}(x_{e}(t) + x_{r}(t)) \ge M
+	\end{equation}
+	
+	Annual transport capacity is constrained by the physical limitations of the system and the scale of infrastructure:
+	\begin{equation}
+		\begin{cases}
+			\ 0 \le x_{e}(t) \le N_{e} \cdot C_{e} \\
+			\ 0 \le x_{r}(t) \le C_{r}
+		\end{cases}
+	\end{equation}
+	
+	\textit{Unit Cost Model}: Considering the long-term impact of technological progress, regulatory effects, and potential policy costs on transportation expenses, we model the unit transportation costs of space elevator systems and traditional rocket systems as learning curves with a minimum lower bound:
+	\begin{equation}
+		c_{e}(t) = c_{e,min} + (c_{e,0} - c_{e, min}(1 + t)^{-\alpha_{e}}), \quad 
+		c_{r}(t) = c_{r,min} + (c_{r,0} - c_{r, min})(1 + t) ^{-\alpha_{r}}
+	\end{equation}
+	Here, $c_{e,0}$ and $c_{r,0}$ denote the initial unit costs, while $c_{e,min}$ and $c_{r,min}$ represent the minimum achievable unit costs under long-term technological maturity. $\alpha_{e}$ and $\alpha_{r}$ are learning rate parameters that characterize the rate at which unit costs decrease as system experience accumulates.
+	
+	The selection of these parameters comprehensively references the existing cost range for heavy-lift rocket launches, authoritative think tanks in the aerospace sector, and publicly available statistical data. Based on historical data, rocket launch volumes and cost evolution trends are fitted and extrapolated to construct a transport scenario simulation environment with engineering interpretability and realistic constraints. Specific parameter values are detailed in Appendix~\ref{q1_par}.
+	
+	\textit{Solution Strategy}: This paper employs a time discretization method to transform the continuous transportation process into a finite-dimensional multi-objective optimization problem.
+	Given the significant conflict between optimization objectives (minimizing cost and minimizing time cannot be achieved simultaneously) and the highly nonlinear and nonconvex nature of the solution space, a multi-objective heuristic optimization framework based on the \textit{NSGA-\uppercase\expandafter{\romannumeral2}} algorithm is introduced to perform evolutionary search on transportation scheduling strategies. By constructing a Pareto dominance relationship, individuals within each generation are hierarchically sorted based on non-domination. This approach, combined with the \textit{Crowding Distance} to measure solution density in the objective space, guides the population toward convergence on the Pareto frontier while preserving solution diversity.
+	
+	During evolution, an adaptive mutation rate mechanism enhances population diversity in early stages to prevent local optima traps. An elite retention mechanism prioritizes transferring individuals with higher non-dominated ranks and greater crowding distance to subsequent generations. This approach progressively intensifies refined exploration of the Pareto frontier in later stages, thereby improving solution set stability and convergence speed.
+	
+	\subsubsection{Single Space Elevator System}
+	For transportation scenarios utilizing the space elevator system, let $x_{r}(t) = 0$. Considering that the rocket propulsion energy required to transfer cargo from the top anchor point to the Moon is significantly lower than that for direct ground launches, the equivalent unit rocket transportation cost $c_{er}(t)$ is defined as:
+	
+	\begin{equation}
+		c_{er}(t) = \alpha_{er} \cdot c_{e}(t)
+	\end{equation}
+	Here, $\alpha_{er} \in (0, 1)$ denotes the cost reduction coefficient for emissions originating from the vertex anchor point relative to emissions originating from the ground.
+	
+	Therefore, the total cost objective function at this point becomes:
+	\begin{equation}
+		J_{c} = \sum_{t=T_{s}}^{T_{b}}(c_{e} \cdot x_{e}(t) + c_{er}(t) \cdot x_{e}(t))
+	\end{equation}
+	
+	\begin{figure}[h]
+		\centering
+		\begin{subfigure}[b]{0.48\linewidth}
+			\centering
+			\includegraphics[width=\linewidth]{./photos/q11_mass.png}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[b]{0.48\linewidth}
+			\centering
+			\includegraphics[width=\linewidth]{./photos/q11_cost.png}
+		\end{subfigure}
+		\caption{Transport Capacity and Cost Analysis of a Single Space Elevator System}
+		\label{fig:q11}
+	\end{figure}
+	
+	\figurename~\ref{fig:q11} illustrates the material allocation strategy and the corresponding cost evolution under a cost reduction factor of $\alpha_{er} = 0.3$ when only the space elevator system is employed. The results indicate that the total material demand of $M$ is expected to be fully delivered to the lunar colony by the year \textit{2240}. At this point, the cumulative cost of the space elevator system reaches \textit{15.6993 trillion USD}, while the rocket transshipment cost at the apex anchor amounts to \textit{4.7080 trillion USD}, accounting for \textit{23.1\%} of the total cost.
+	
+	\subsubsection{Traditional Rocket Launch}
+	
+	For transportation scenarios utilizing only traditional rocket systems, set $x_{e}(t) = 0$. In this case, the model degenerates into a single-transportation-mode time-series optimization problem, where the objective function is to minimize the total system cost and completion time under payload capacity constraints.
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=0.85\linewidth]{./photos/q12.png}
+		\caption{Transport Capacity and Cost Analysis of Traditional Rocket Launch Systems}
+		\label{fig:q12}
+	\end{figure}
+	
+	\figurename ~\ref{fig:q12} illustrates the material allocation strategy and corresponding cost variations under scenarios utilizing traditional rockets exclusively from existing launch bases. Results indicate that material delivery for the lunar colony is projected to be completed by the year \textit{2256}, with the cumulative total cost of the space elevator amounting to \textit{76.6344 trillion USD}.
+	
+	\subsubsection{Method Combination}
+	\label{sec:model}
+	In multimodal transportation scenarios, space elevator systems operate synergistically with conventional rocket systems. By jointly optimizing cargo allocation strategies $x_{e}(t)$ and $x_{r}(t)$, the system achieves a globally optimal trade-off between cost efficiency, time performance, and resource utilization.
+	
+	\begin{figure}[h]
+		\centering
+		\begin{subfigure}[b]{0.48\linewidth}
+			\centering
+			\includegraphics[width=\linewidth]{./photos/q1_pareto.png}
+			\caption{Pareto frontier obtained by \textit{NSGA-\uppercase\expandafter{\romannumeral2} algorithm}}
+			\label{fig:pareto_1}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[b]{0.48\linewidth}
+			\centering
+			\includegraphics[width=\linewidth]{./photos/q1_pareto_2.png}
+			\caption{Transportation Total Cost vs. Time Tradeoff Chart}
+			\label{fig:pareto_2}
+		\end{subfigure}
+	\end{figure}
+	
+	\figurename ~\ref{fig:pareto_1} illustrates the distribution structure of the three-objective Pareto optimal solution set obtained via the \textit{NSGA-\uppercase\expandafter{\romannumeral2}} algorithm within the objective space. where the three coordinate axes correspond to system completion time, total transportation cost, and annual transportation load uniformity index, respectively. This illustrates the inherent trade-off between time efficiency, economic cost, and system stability among different transportation scheduling strategies.
+	
+	As observed in the figure, the total system cost exhibits a pronounced upward trend as completion time decreases. This indicates that while high-intensity transport scheduling strategies accelerate material delivery, they introduce higher unit transportation costs and increased operational pressure on the system. Conversely, in low-cost regions, transport cycles are significantly prolonged, and fluctuations in transport load further intensify.
+	
+	By examining the two-dimensional projection results in \figurename ~\ref{fig:pareto_2}, a continuous non-dominated solution band can be clearly observed, evolving from “low cost–long cycle” to “high cost–short cycle.” To capture this trade-off relationship, we fitted an exponential function to derive the following empirical model:
+	\begin{equation}
+		y = 412.87 \ x^{-0.4848}
+	\end{equation}
+	This fitting result characterizes the nonlinear response characteristics of the system's total cost to variations in completion time.
+	
+	The Pareto solution set obtained in this paper comprises a total of \textit{182} non-dominated feasible solutions. To further identify a compromise solution that balances economic efficiency and timeliness, we introduce the \textit{Topsis} multi-attribute decision-making method to conduct a comprehensive evaluation and screening of the Pareto solution set, thereby deriving the optimal scheduling strategy.
+	
+	\begin{figure}[h]
+		\centering
+		\begin{subfigure}[b]{0.48\linewidth}
+			\centering
+			\includegraphics[width=\linewidth]{./photos/q13_mass.png}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[b]{0.48\linewidth}
+			\centering
+			\includegraphics[width=\linewidth]{./photos/q13_cost.png}
+		\end{subfigure}
+		\caption{Annual Quantity of Materials Transported And Expenditure Amount}
+		\label{fig:q13}
+	\end{figure}
+	
+	\figurename ~\ref{fig:q13} displays the material allocation strategy and corresponding cost calculation data obtained under the optimal scheduling policy for the model established in Problem 1. The results indicate that following the material transportation strategy shown in Table ~\ref{tab:q13} , the shortest completion time for delivering 100 million metric tons of materials to the Moon is \textit{2149}, with a total transportation cost of \textit{46.0788 trillion USD}.
+	
+	\begin{table}[h]
+		\centering
+		\caption{Space Elevator System vs. Traditional Rocket System: Cargo Volume and Cost}
+		\label{tab:q13}
+		\small
+		\begin{tabular}{ccccc}
+			\toprule
+			\textbf{\textit{Year}} & \textbf{\textit{E.Mass(ton)}} & \textbf{\textit{R.Mass(ton)}} & \textbf{\textit{E. Cost(Trillion \$)}} &  \textbf{\textit{R.Cost(Trillion \$)}} \\
+			\midrule
+			2050 - 2069 &  10664236.87 & 8765235.30 & 1.8865 & 7.6948 \\
+			\midrule
+			2070 - 2089 & 10552372.35 & 9650062.28 & 1.7336 & 7.8128 \\
+			\midrule
+			2090 - 2109 & 10699338.05 & 9479393.07 & 1.7083 & 7.4407 \\
+			\midrule
+			2010 - 2129 & 10559419.02 & 9598977.27 & 1.6551 & 7.3854 \\
+			\midrule
+			2030 - 2149 & 10643656.99 & 9387488.83 & 1.6458 &  7.1157\\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+
+\subsection{Question 2}
+
+	\subsubsection{Model Establishment}
+	Unlike the transport scheduling model established earlier based on ideal operating conditions, the actual Earth-Moon transport system inevitably experiences random disturbances such as structural vibrations, equipment failures, and mission abortions during prolonged high-load operations. This results in pronounced uncertainty and time-varying characteristics in both the system's effective payload capacity and unit transport cost over time. 
+	
+	To characterize the impact of the aforementioned non-ideal factors on the overall performance and scheduling strategies of the Earth–Moon transportation system, this study extends the joint optimization framework established in Section~\ref{sec:ideal} by introducing efficiency loss ratios $\eta_{r}(t)$, $\eta_{b}(t)$, and $\eta_{f}(t)$ associated with cable oscillations, structural damage to the space elevator, and rocket launch failures, respectively. The original idealized model is thus generalized into a robust scheduling framework that explicitly accounts for risk and uncertainty, enabling a quantitative assessment of the joint constraints imposed by non-ideal factors on system capacity and economic cost.
+	
+	For space elevator systems, cable oscillations and elevator damage directly diminish their annual effective payload capacity. Therefore, the actual transport volume $x_{e, eff}(t)$ of the space elevator system in year \textit{t} is expressed as:
+	\begin{equation}
+		x_{e, eff}(t) = x_{e}(t) \cdot (1 - \eta_{r}(t)) \cdot (1 - \eta_{b}(t)) \le N_{e} \cdot C_{e}
+	\end{equation}
+	
+	To traditional rocket systems, launch failures result in rocket destruction and cargo loss, leading to direct losses in annual effective transport capacity while also causing a nonlinear increase in unit transport costs. To account for this, the launch cost escalation factor $\beta_{f}$ is introduced to characterize the dual impact of failure events on transport capacity and rocket depreciation costs. The actual transport capacity and unit transport cost are expressed respectively as:  
+	\begin{equation}
+		x_{r, eff}(t) = x_{r}(t) \cdot (1 - \eta_{f}(t)), \quad
+		c_{r, eff}(t) = c_{r}(t) \cdot (1 + \beta_{f} \cdot \eta_{f}(t))
+	\end{equation}
+	
+	Under the constraints of the aforementioned imperfect conditions, the Earth-Moon transportation system must still meet cumulative material transport requirements, namely fulfilling the material transport volume needed for lunar colony construction within the planned cycle:
+	\begin{equation}
+		\sum_{t=T_{s}}^{T_{b}} (x_{e,eff}(t) + x_{r, eff}(t)) \ge M
+	\end{equation}
+	To ensure the timely delivery of the total amount of supplies \textit{M} required for the construction of lunar colonies.
+	
+	Therefore, the corresponding total system cost function under imperfect conditions can be expressed as:
+	\begin{equation}
+		J_{c} = \sum_{t=T_{s}}^{T_{b}}\left(c_{e}(t) \cdot x_{e, eff}(t) + c_{r, eff}(t) \cdot x_{r, eff}(t)\right)
+	\end{equation}
+	
+	\subsubsection{Model Calculation Results}
+	
+	\begin{figure}[h]
+		\centering
+		\begin{subfigure}[b]{0.48\linewidth}
+			\centering
+			\includegraphics[width=\linewidth]{./photos/q2_mass.png}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[b]{0.48\linewidth}
+			\centering
+			\includegraphics[width=\linewidth]{./photos/q2_cost.png}
+		\end{subfigure}
+		\caption{Joint System Cargo Allocation Strategy and Annual Cost under Imperfect Conditions}
+		\label{fig:q2}
+	\end{figure}
+	
+	When setting the efficiency loss parameters for the space elevator system to $\eta_{r} = 0.01$ and $\eta_{b} = 0.005$, a rocket system launch failure rate of $\eta_{f} = 0.02$, and a cost escalation factor of $\beta_{f} = 0.5$, the combined transport system is projected to complete the delivery of the total demand quantity $M$ by the year \textit{2165}, with a cumulative total transport cost of \textit{59.1613 trillion USD}.
+	
+	\subsubsection{Sensitivity Analysis}
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=\linewidth, height=25em]{./photos/sen_sing.png}
+		\caption{Sensitivity Analysis of Transport Completion Time and Total Cost to Rocket Launch Failure, Cable Swing, and Elevator Damage}
+		\label{fig:sensitive_single}
+	\end{figure}
+	
+	\figurename~\ref{fig:sensitive_single} illustrates the sensitivity response characteristics of three imperfect factors—cable sway, elevator damage, and rocket launch failure—to the system's transportation completion time and cumulative total cost under single-parameter disturbance conditions. Results indicate that the probability of rocket launch failure exerts a significant negative impact on the system's cumulative total cost, primarily manifested through the accumulation of additional economic losses affecting the overall transportation cycle. In contrast, cable sway and elevator damage exert a more pronounced delaying effect on transportation completion time by reducing effective carrying capacity and system availability.
+	
+	In summary, during system operation, the risk of rocket launch failure constitutes the primary constraint at the cost control level. while cable stability and elevator system reliability represent critical technical bottlenecks for ensuring transport timeliness. Therefore, in practical system design and operation, priority should be given to enhancing the reliability and fault tolerance of the rocket launch system to curb the cumulative growth of long-term costs. Concurrently, structural optimization and condition monitoring mechanisms should be employed to strengthen the stability and robustness of the cable and elevator systems, thereby achieving synergistic optimization of cost efficiency and transport timeliness.
+	
+	\begin{figure}[h]
+		\centering
+		\begin{subfigure}[b]{0.49\linewidth}
+			\centering
+			\includegraphics[width=\linewidth]{./photos/sen_double_1.png}
+			\caption{Rocket Launch Failure and Cable Oscillation Factors}
+			\label{fig:double_1}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[b]{0.49\linewidth}
+			\centering
+			\includegraphics[width=\linewidth]{./photos/sen_double_2.png}
+			\caption{Rocket Launch Failure and Elevator Damage Factors}
+			\label{fig:double_2}
+		\end{subfigure}
+		\caption{Rocket Launch Failure, Cable Swing, Elevator Damage Dual-Parameter Sensitivity Analysis}
+		\label{fig:q2_sen_double}
+	\end{figure}
+	
+	\figurename ~\ref{fig:q2_sen_double} illustrates the response surface characteristics of the system's transportation completion time and cumulative total cost under dual-parameter joint disturbance conditions. As shown in \figurename ~\ref{fig:double_1}, the system's cumulative total cost exhibits a monotonically increasing trend with rising rocket launch failure rates. Simultaneously, in regions with higher cable disturbance rates, the gradient of the transportation completion time response surface significantly increases, demonstrating that cable disturbances exert a more pronounced impact on transportation timeliness. \figurename ~\ref{fig:double_2} illustrates that when rocket launch failures and elevator system disturbances occur concurrently, the sensitivity of transportation completion time to elevator damage becomes more pronounced. This indicates that the structural reliability and operational stability of the elevator system play a decisive role in ensuring overall transportation efficiency.
+	
+	
+	
+\subsection{Question 3}
+	\subsubsection{Model Establishment}
+	Following the completion of infrastructure construction for the lunar colony, the transportation system transitions from the engineering phase to the life support resupply phase. $T_{b}$ denotes the time point when the delivery of one hundred million metric tons of basic supplies is completed. Thereafter, the system enters a dedicated water resupply phase tailored for the colony's long-term stable operation, ensuring sustainable water supply capacity for 100,000 residents once the colony achieves full operational capability.
+	
+	\textit{Decision Variables} Define the annual water transportation decision variables as:
+	\begin{equation}
+		0 \le x_{e,w}(t) \le N_{e} \cdot C_{e}, \quad 0 \le x_{r,w}(t) \le C_{r}, \quad t \in [T_{b}, T_{b} + T_{w}]
+	\end{equation}
+	Where $x_{e, w}(t)$ and $x_{r, w}(t)$ represent the mass of water transported to the lunar colony by the space elevator system and the traditional rocket system, respectively, in year $t$. The sum of these decision variables must not exceed the combined transport capacity limit of the space elevator system and the traditional rocket system.
+	
+	Based on U.S. household standards, global per capita daily water consumption is \textit{110 gallons}. Considering transport capacity constraints and extraterrestrial living factors, the optimized per capita daily water consumption for lunar residents under the \textit{NASA BVAD} model is defined as \textit{50 gallons}. This achieves approximately $90\%$ water resource recovery rate within a closed-loop recycling system. water recycling rate. The distribution of water usage across sectors is defined as shown in \figurename ~\ref{fig:water_distribution}:
+	
+	\begin{figure}[h]
+		\centering
+		\begin{subfigure}[b]{0.42\linewidth}
+			\centering
+			\includegraphics[width=\linewidth]{./photos/pie.png}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[b]{0.57\linewidth}
+			\centering
+			\includegraphics[width=\linewidth]{./photos/bar.png}
+		\end{subfigure}
+		\caption{Distribution of Water Demand Across Industries}
+		\label{fig:water_distribution}
+	\end{figure}
+	
+	As the colonial infrastructure and life support systems gradually mature, the lunar base will progressively develop capabilities for water resource recycling and in-situ regeneration. To characterize the enhancement of water self-sufficiency resulting from technological advancement, this paper employs a logistic growth function to represent the water self-sufficiency rate $\phi(t)$ in year $t$:
+	\begin{equation}
+		\phi(t) = \frac{1}{1 + e^{-k(t - t_{min})}}
+	\end{equation}
+	Here, $t_{min}$ denotes the time point at which lunar ice mining and in-situ water recycling technologies achieve large-scale maturity, while $k$ represents the rate of technological advancement.
+
+	Therefore, the total amount of water resources $W_{e}(t)$ that needed to be transported from Earth in that year can be expressed as:
+	\begin{equation}
+		W_{e}(t) = (1 - \phi(t)) \cdot W_{0}(t)
+	\end{equation}
+	In this case, $\phi(t)$ monotonically increases over time, characterizing the gradual reduction in dependence on external water resources resulting from technological advancements and scale expansion within water recycling and regeneration systems.
+	
+	\textit{Transportation Cost Model} Considering the long-term impact of transportation technology maturity enhancement and economies of scale on unit transportation costs, a time-decaying unit water resource transportation cost function is constructed as follows:
+	\begin{equation}
+		c_{w}(t) = c_{w,min} + (c_{w,0} - c_{w, min}) \cdot (1 + t - T_{b})^{-\alpha_{w}}
+	\end{equation}
+	Here, $c_{w,0}$ denotes the initial unit water resource transportation cost, $c_{w,min}$ represents the lower bound of unit cost under long-term stable operation, and $\alpha_{w}$ is the comprehensive decay coefficient.
+	
+	\textit{Objective Functions} The optimization objective during the water replenishment phase is to minimize both the duration of the replenishment period and the total system transportation costs while ensuring full-year water demand is met. To this end, the following dual-objective optimization function is formulated:
+	\begin{equation}
+		J_{w, min} = \left(T_{w}, \sum_{t = T_{b}}^{T_{b} + T_{w}} c_{w}(t) \cdot x_{w}(t)\right)
+	\end{equation}
+	and impose an annual demand fulfillment constraint:
+	\begin{equation}
+		\sum_{t = T_{b}}^{T_{b} + T_{w}} \left(x_{e, w}(t) + x_{r,w}(t)\right) \ge W_{e}(t)
+	\end{equation}
+	
+	This model incorporates a phase-switching mechanism to decouple the modeling of colony construction logistics from life support logistics. This enables the system to initiate resident settlement at the earliest feasible time point. Simultaneously, it employs a dynamic water self-sufficiency rate function to characterize the diminishing effect of technological progress on long-term external transportation dependency. Consequently, it establishes an adjustable trade-off between temporal efficiency and economic costs, providing quantitative decision-making support for the sustainable operation of the colony.
+	
+	\subsubsection{Model Calculation Results}
+	Assuming a daily per capita water consumption of \textit{50 gallons} at the lunar colony and a water recycling rate of $90\%$, the model estimates that the colony's total external water supply requirement for one year of full-capacity operation would be approximately \textit{6,217.56 thousand tons} Thereafter, supported by efficient water recycling and in-situ regeneration capabilities, the system transitions into steady-state operation. Subsequent annual external transport requirements would need to replenish no more than $10\%$ of the previous year's consumption to sustain the lunar colony's long-term stable operation.
+	
+	Based on the multi-objective coordinated transportation plan proposed in this paper, the water resource security mission is projected to be completed by the year \textit{2163}, with a corresponding transported water volume of approximately \textit{6,396.97 thousand tons}. The cumulative total cost of the system is estimated to reach \textit{2,916.08 billion USD}.
+	
+	\begin{table}[h]
+		\centering
+		\caption{Annual Transport Volume and Cost of Elevator and Rocket Systems (thousand tons, trillion USD)}
+		\label{tab:q3_mass}
+		\small
+		\begin{tabular}{cccccccc}
+			\toprule
+			\textbf{\textit{Year}} & 2150-2151 & 2152-2153 & 2154-2155 & 2156-2157 & 2158-2159 & 2160-2161 & 2162-2163 \\
+			\midrule
+			\textbf{\textit{E.Mass}} & 1007.38 & 900.59 & 931.87 & 358.36 & 680.84 & 537.95 & 658.56 \\
+			\midrule
+			\textbf{\textit{R.Mass}} & 398.72 & 251.23 & 125.54 & 45.08 & 94.53 & 105.20 & 301.92 \\
+			\midrule
+			\textbf{\textit{E.Cost}} & 286.30 & 213.81 & 167.56 & 63.13 & 123.30 & 109.56 & 202.77 \\
+			\midrule
+			\textbf{\textit{R.Cost}} & 429.45 & 320.72 & 251.35 & 94.69 & 184.94 & 164.34 & 304.15 \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=\linewidth]{./photos/q3_mass.png}
+		\caption{Annual Transport Capacity of Elevator Systems and Rocket Systems in Actual Operational Conditions}
+		\label{fig:q3_mass}
+	\end{figure}
+	
+	\vspace{-1em}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.95\linewidth]{./photos/q3_cost.png}
+		\caption{Annual cost of space elevator systems versus traditional rocket systems, in trillions}
+		\label{fig:q3_cost}
+	\end{figure}
+	
+	Based on the aforementioned multi-objective optimization model for the water replenishment phase, the annual transport capacity and costs of the space elevator system and traditional rocket system under actual operating conditions were calculated. The results are shown in \figurename~\ref{fig:q3_mass} - \ref{fig:q3_cost} and Tables \ref{tab:q3_mass} - \ref{tab:q3_cost}.
+	
+	During the initial phase of water replenishment, the system maintains a high overall transport intensity. The space elevator system handles primary basic supply tasks, while the rocket system serves as a highly flexible supplementary channel to bridge short-term capacity gaps caused by annual fluctuations in water demand. As water recycling and in-situ regeneration systems matured, the self-sufficiency rate $\phi(t)$ steadily increased, significantly reducing the system's reliance on external Earth-based replenishment. This trend became particularly pronounced during \textit{2156–2157}, with both elevator and rocket systems experiencing concurrent annual transport volume declines, reflecting the emerging dominance of the local closed-loop water cycle within total demand. Subsequently, from \textit{2158–2163}, transportation demand exhibited cyclical minor fluctuations—rising and falling—primarily driven by agricultural expansion, fluctuations in industrial system loads, and phased adjustments to the system's redundancy reserve strategy.
+	
+	In terms of annual costs, as shown in \figurename~\ref{fig:q3_cost}, the space elevator system consistently maintains a unit transport cost significantly lower than that of the rocket system throughout its entire lifecycle. Its annual total cost exhibits relatively stable fluctuations, reflecting long-term economic advantages driven by the combined effects of technological progress and economies of scale. In contrast, although the rocket system handles lower transport masses in certain years, its significantly higher unit cost levels mean its annual expenditures still constitute a substantial proportion of the total cost structure. This cost amplification effect is particularly pronounced during periods of high system utilization.
+\subsection{Question 4}
+	\label{q4}
+
+	\subsubsection{Scenario Setup}
+	
+	Considering the potential environmental impacts of lunar colony construction on Earth under three typical scenarios, this paper conducts a comparative analysis across three dimensions: transportation system structure, energy sources, and emission mechanisms.
+	
+	\textit{High-Intensity Rocket-Dominated Expansion}:  Transportation of materials primarily relies on chemical rockets operating at high launch frequencies, with propulsion systems heavily dependent on fossil fuels. In this scenario, large-scale combustion of propellants directly emits carbon dioxide, nitrogen oxides, and black carbon particles into the troposphere and stratosphere, causing long-term cumulative disturbances to atmospheric radiation balance and ozone layer stability. Simultaneously, high-frequency launch activities cause significant noise pollution, thermal shock, and ecosystem disruption at launch sites and surrounding areas. The intensity of environmental impacts exhibits an approximately linear or even superlinear growth relationship with annual transport mass flow, making this the development path with the most pronounced environmental externalities.
+	
+	\textit{Elevator-Dominated Low-Emission Expansion}: Primary transport capacity is provided by space elevator systems, with ground energy structures gradually transitioning to renewable clean energy sources. Rocket systems serve solely as emergency and high-mobility supplementary channels. Compared to the high-intensity rocket model, this scenario significantly reduces direct atmospheric emissions and high-altitude pollution loads. Its environmental costs primarily stem from the elevator system's long-term electricity consumption and the embedded carbon emissions introduced during the infrastructure construction phase—specifically from material production and maintenance processes. As renewable energy penetration increases, the environmental impact per unit of transported mass exhibits a pronounced decreasing trend, demonstrating strong long-term sustainability characteristics.
+	
+	\textit{Elevator-Rocket Combined Expansion}: In this scenario, space elevator and rocket systems are coordinated based on annual transport demand fluctuations and system redundancy strategies. The elevator system handles foundational, large-scale, and less time-sensitive resupply missions, while the rocket system addresses periodic demand peaks and sudden capacity gaps. Environmental impact levels fall between the two extreme scenarios, with trends regulated by both the transport mode ratio structure and energy composition. By dynamically optimizing the capacity allocation ratio between elevator and rocket systems, environmental load can be minimized in phases while satisfying time and cost constraints.
+	
+	\paragraph{Model Establishment}
+	To minimize the long-term externalities imposed by the system on the global environment while satisfying constraints on transportation efficiency and economic viability, this paper constructs a three-objective joint optimization model integrating transportation time, total economic cost, and environmental cost.
+	
+	\textit{Objective Function}: The system employs a three-objective joint optimization vector form, with its optimization objectives defined as follows:
+	\begin{equation}
+		J_{\min} =
+		\begin{bmatrix}
+			J_{t}, J_{c}, J_{e}
+		\end{bmatrix}^{T}
+	\end{equation}
+	Additionally, there is:
+	\begin{align}
+		J_{t} &= min(T_{b} - T_{s}), \\
+		J_{c} &= \sum_{t=T_{s}}^{T_{b}} 
+		\left( c_{e}(t)\cdot x_{e}(t) + c_{r}(t)\cdot x_{r}(t) \right), \\
+		J_{e} &= \sum_{t=T_{s}}^{T_{b}} 
+		\left( \beta_{r}(t) \cdot x_{r}(t) + \beta_{e}(t) \cdot x_{e}(t) + \beta_{m}(t) \cdot B(t) \right).
+	\end{align}
+	
+	Here, $J_{t}$ and $J_{c}$ denote the total transportation time and total economic cost of the system, respectively. $J_{e}$ represents the cumulative normalized environmental impact cost over the planning period, while $B(t)$ indicates the scale of infrastructure construction and maintenance for the system in year $t$.
+	
+	We characterize integrated emission factors using a multi-pollutant weighted model based on \textit{LCA Framework}~\cite{Chytka2006NASALCA}, formally defined as follows:
+	
+	\begin{equation}
+		\beta_{k}(t) = \omega_{k,g} \cdot GW(t) + \omega_{k,o} \cdot OH(t), \quad k \in \{e,r,m\}.
+	\end{equation}
+	
+	Here, $GW(t)$ and $OH(t)$ represent the equivalent environmental impact intensity indicators for global warming and ozone depletion effects per unit activity intensity, respectively. The weighting coefficients $\omega_{k,g}$ and $\omega_{k,o}$ reflect the relative importance of various environmental factors within the comprehensive environmental cost assessment system for transportation modes and construction activities.
+	
+	To characterize the cumulative environmental impact of multiple pollutant emissions, we compute $GW(t)$ and $OH(t)$ using a normalized impact factor weighted sum as follows:
+	\begin{equation}
+		GW(t) = \sum_{i =1}^{N_{GW}} CF_{GW,i} \times V_{GW,i}, \quad
+		OH(t) = \sum_{i=1}^{N_{OH}} CF_{OH,i} \times V_{OH,i}
+	\end{equation}
+	where $V_{p,i}(t)$ denotes the actual emission flux of the $i$-th pollutant under unit activity intensity in year $t$ (e.g., $CO_2$, $CH_4$, $N_2O$, or halogenated compounds), and $CF_{p,i}$ represents the stratosphere-corrected, normalized characterization factor corresponding to the environmental effect $p \in {GW, OH}$, which quantifies the relative contribution of different pollutants to climate warming and ozone layer depletion.
+	
+	The decision variables, constraints, and cost model are identical to those defined in \ref{q1}. This model explicitly incorporates environmental cost dimensions within a multi-objective optimization framework, enabling transportation scheduling strategies to establish a Pareto-optimal trade-off structure among temporal efficiency, economic costs, and ecological impacts. Consequently, it provides quantitative decision-making support for lunar colony construction plans under diverse energy structure and technological pathway scenarios.
+	
+	\subsubsection{Model Calculation Results}
+	
+	\begin{figure}[h]
+		\centering
+		\begin{subfigure}[b]{0.32\linewidth}
+			\centering
+			\includegraphics[width=\linewidth]{./photos/q4_pr.png}
+			\caption{Traditional Rockets Dominate}
+			\label{fig:q4_pr}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[b]{0.33\linewidth}
+			\centering
+			\includegraphics[width=\linewidth]{./photos/q4_pe.png}
+			\caption{Space Elevator Dominates}
+			\label{fig:q4_pe}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[b]{0.33\linewidth}
+			\centering
+			\includegraphics[width=\linewidth]{./photos/q4_pu.png}
+			\caption{Combined Use of Elevator and Rocket}
+			\label{fig:q4_p}
+		\end{subfigure}
+		\caption{Pareto Front in Different Scenarios}
+		\label{fig:q4_peru}
+	\end{figure}
+		
+	The three sets of Pareto frontiers depicted in \figurename ~\ref{fig:q4_peru} reflect the distribution of feasible solutions within the three-dimensional objective space of transportation capacity, economic costs, and environmental impacts under different dominant transportation system modes. Overall, the frontiers corresponding to different scenarios exhibit significant differences in shape and coverage area, revealing the deep coupling effect between transportation technology pathways and energy structures on system sustainability and operational efficiency.
+	\begin{table}[H]
+		\centering
+		\caption{Transport Performance Across Scenarios}
+		\label{tab:q4}
+		\footnotesize
+		\begin{tabular}{c c c c c c c}
+			\toprule
+			Scenario & Time Range & Mean Time & Cost Range & Mean Cost & Env.Range & Mean Env. \\
+			\midrule
+			\textbf{\textit{E-Dom.}} & [132,246] & 174 & [27.69,43.88] & 36.72 & [4.6,15.1] & 5.7 \\
+			\textbf{\textit{R-Dom.}} & [124,188] & 126 & [32.82,65.89] & 57.85 & [17.3,44.9] & 22.7 \\
+			\textbf{\textit{Unit}}  & [126,213] & 163 & [30.30,45.90] & 38.16 & [10.7,30.4] & 19.6 \\
+			\bottomrule
+		\end{tabular}
+		
+		\vspace{0.5em}
+		\raggedright\footnotesize
+		\textit{Note:} Time in years; cost in trillion USD; environmental impact in Mt CO$_2$-eq.
+	\end{table}
+	
+	\textit{Traditional Rocket-Dominated System}
+	The Pareto frontier of this scenario demonstrates superiority in the temporal dimension, reflecting the technological advantages of traditional rocket systems in high maneuverability and rapid response. However, its overall environmental cost remains elevated, indicating that even under relatively controllable cost and time constraints, the system still incurs significant environmental burdens. This phenomenon aligns with the model's $\beta_{r}(t)$ weighting mechanism for high-altitude emissions and ozone layer disturbances, indicating that the environmental impact of high-frequency rocket launches cannot be fully mitigated through economic or scheduling optimization at the long-term planning scale.
+	
+	\textit{Space Elevator Dominant System}
+	Compared to the rocket-dominated transportation model, the Pareto frontier in this scenario exhibits a significant overall downward shift in the environmental cost dimension. Environmental impacts are markedly reduced, and average costs are lower, further highlighting the long-term economic advantages of electric-powered transportation under conditions of increased renewable energy utilization. However, its upper bound in the temporal dimension remains relatively high, with some solutions exhibiting a trend toward extended transport cycles. This indicates that elevator systems face certain limitations in time-sensitive tasks and sudden demand for transport capacity.
+	
+	\textit{Combined Usage Scenarios}
+	The Pareto frontier of the joint scheduling mode lies between the first two extreme scenarios, exhibiting a relatively balanced three-objective trade-off structure. Its time and cost levels are close to those of the elevator-dominant scenario, while the average environmental cost is significantly lower than that of the rocket-dominant mode. This indicates that by dynamically adjusting the ratio of $x_r(t)$ to $x_e(t)$, environmental impacts can be effectively mitigated while maintaining the system's responsiveness.
+	
+	\textit{Decision Insights}
+	In summary, if long-term planning objectives emphasize environmental sustainability and ecological risk control, elevator-dominated or joint scheduling strategies should be prioritized. Conversely, in scenarios requiring emergency resupply or periodic high-efficiency demands, rocket transport capacity may be moderately introduced to gain time advantages. The Pareto frontier generated by the multi-objective optimization framework provides quantitative decision-making support for transportation system configurations across different development stages and policy preferences, enabling the system to achieve a dynamic equilibrium among economic efficiency, technical feasibility, and environmental responsibility.
+
+\section{Model Evaluation}
+
+\subsection{Strengths}
+	\textbullet \ \ The model simultaneously considers transportation costs, transit times, system robustness, and environmental impacts, achieving a dynamic trade-off between economic viability, operational efficiency, and environmental sustainability. This provides a quantitative basis for multi-objective decision-making.
+	
+	\textbullet \ \ The Pareto frontier is constructed based on the \textit{NSGA-\uppercase\expandafter{\romannumeral2}} algorithm, providing a comprehensive set of non-dominated solutions that offer decision-makers diverse scheduling options.
+	
+	\textbullet \ \ The model structure can be extended to different transportation modes, resource types, and other potential environmental constraints, providing a universal framework for future research on colonial logistics and sustainable development.
+
+\subsection{Weaknesses}
+
+	\textbullet \ \ The model is established under quantifiable and discrete conditions for transportation systems and resource demands. Its robustness is limited during extreme, sudden events or large-scale system disturbances.
+	
+	\textbullet \ \ \textit{NSGA-\uppercase\expandafter{\romannumeral2}} algorithm has relatively high computational resource requirements, and its solution efficiency may be constrained if the problem scale increases further.
+	
+\section{Conclusion}
+	This paper proposes a systematic multi-objective transportation and resource scheduling model for the construction and maintenance of lunar colonies. By jointly optimizing space elevator systems and traditional rocket systems, a dynamic trade-off is achieved between economic efficiency, timeliness, and sustainability. Based on the \textit{NSGA-\uppercase\expandafter{\romannumeral2}} algorithm, it obtains a comprehensive set of non-dominated solutions, providing decision-makers with diverse scheduling options. Combined with the \textit {Topsis} decision method to determine the optimal strategy balancing cost and timeliness.
+	Overall, this paper presents a novel quantitative framework that provides decision-making reference and guidance for lunar colony construction and long-term sustainable operation.
+
+
+\bibliographystyle{plain}
+\bibliography{ref}
+
+\newpage
+
+
+\begin{center}
+	\section*{A Letter to MCM Agency}
+	\addcontentsline{toc}{section}{\numberline{\thesection}A Letter to MCM Agency}
+\end{center}
+\vspace{-1em}
+\noindent \textbf{\textit{To:}} MCM Institutional Strategic Planning Committee
+
+\vspace{0.5em}
+
+\noindent \textbf{\textit{From:}} Team [已隐去]
+
+\vspace{0.5em}
+
+\noindent\textbf{\textit{Subject:}} System-Level Construction and Operational Strategies for Sustainable Lunar Colonies
+
+\vspace{0.5em}
+
+\noindent \textbf{\textit{Date:}} February 2, 2026
+
+\vspace{-0.2em}
+\noindent\rule{\textwidth}{1.2pt}
+\vspace{0.2em}
+\noindent Dear Members of the Strategic Planning Committee:
+
+Based on the multi-objective optimization model and LCA environmental impact analysis framework established in this paper, we contend that the construction and maintenance of lunar colonies hinge on a dynamic trade-off among transportation efficiency, economic costs, and environmental impacts. However, inherent conflicts among these three objectives prevent any single transportation system from achieving comprehensive optimization across the entire lifecycle. Therefore, we propose a phased adaptive deployment strategy centered on a “space elevator-integrated transportation system.”
+
+During the initial construction phase and periods of high-urgency demand, leverage the high mobility and rapid response capabilities of rocket systems to ensure critical node support and emergency resupply. In the expansion and steady-state operation phases, progressively transition to an electricity-driven transportation architecture dominated by space elevators, achieving synergistic improvements in long-term economic viability and environmental sustainability. Pareto frontier analysis demonstrates that this transition can guide the overall operational state toward a more optimal sustainable range while maintaining fundamental transportation reliability.
+
+Sensitivity analysis indicates that rocket launch reliability dominates economic costs, while elevator structure determines transport duration. Therefore, introducing a risk-aware optimization mechanism is recommended: prioritize developing rocket reliability enhancement industries and conduct regular elevator structural reliability monitoring and maintenance to achieve the highest marginal system performance gains.
+
+During life support and critical resource supply phases, focus should be placed on developing closed-loop recovery and in-situ resource utilization technologies. This will transition the system from a high-logistics dependency model to an eco-industrial coupling operational state characterized by self-sustainability, thereby significantly enhancing system autonomy and resilience while reducing long-term costs.
+
+In summary, we propose a three-pronged development pathway centered on: “early-stage rocket support responsiveness, mid-to-long-term elevator-guided sustainable transition, and full-cycle dynamic monitoring guided by LCA and reliability metrics.” This framework provides quantitative decision-making parameters for achieving a robust balance among transportation time, economic costs, and environmental impacts for lunar colonies.
+
+We extend our sincere gratitude and look forward to providing further technical support and implementation recommendations for your institution's ambitious initiatives.
+
+\noindent Sincerely.
+
+\newpage
+
+\appendix
+\section{Appendix}
+
+\subsection{Baseline Parameters}
+\label{q1_par}
+ 	
+ 	Based on authoritative aerospace think tanks and \textit{NASA's} public databases, this study collected and organized global rocket launch and carrier capacity data from 1957 to 2025. A logistic growth model was employed to fit and extrapolate historical launch capability trends, thereby characterizing the potential upper limits and convergence properties of transport system capacity and cost evolution under long-term scaled operations. The fitting results are shown in \figurename~\ref{fig:q1_data}.
+ 	
+ 	\begin{figure}[h]
+ 		\centering
+ 		\begin{subfigure}[b]{0.48\linewidth}
+ 			\centering
+ 			\includegraphics[width=\linewidth, height=11.5em]{./photos/year}
+ 		\end{subfigure}
+ 		\hfill
+ 		\begin{subfigure}[b]{0.48\linewidth}
+ 			\centering
+ 			\includegraphics[width=\linewidth]{./photos/log.png}
+ 		\end{subfigure}
+ 		\caption{Historical Launch Data Retrieval and Logistic Model Fitting}
+ 		\label{fig:q1_data}
+ 	\end{figure}
+ 	
+ 	Based on this, the maximum annual payload capacity of the traditional rocket system is set at
+ 	\[
+ 	C_r = 5 \times 10^5 \ \textit{tons/year},
+ 	\]
+ 	
+ 	At the same time, we have fitted the unit transport cost based on the latest official quotes and publicly available contract data:
+ 	
+ 	 \begin{figure}[h]
+ 		\centering
+ 		\includegraphics[width=0.8\linewidth]{./photos/app1.png}
+ 		\caption{Fitting the Rocket Launch Cost Function}
+ 		\label{fig:appendix_1}
+ 	\end{figure}
+ 	
+ 	Its initial unit transportation cost is set at
+ 	\[
+ 	c_{r,0} = 1{,}000{,}000 \ \textit{USD/ton},
+ 	\]
+ 	
+
+ 	
+ 	Assuming long-term technological evolution and large-scale operation, its minimum achievable unit cost floor is
+ 	\[
+ 	c_{r,\min} = 200{,}000 \ \textit{USD/ton}.
+ 	\]
+ 	
+ 	For the space elevator system, the initial unit transportation cost is set at
+ 	\[
+ 	c_{e,0} = 200{,}000 \ \textit{USD/ton},
+ 	\]
+ 	and assuming that its minimum unit cost under conditions of long-term stable operation and mature infrastructure is no less than
+ 	\[
+ 	c_{e,\min} = 50{,}000 \ \textit{USD/ton}.
+ 	\]
+ 	
+ 	The above parameters collectively form the baseline configuration for numerical simulation and sensitivity analysis, ensuring the comparability and engineering interpretability of model results under different transportation strategies and scenario settings.
+ 	
+ 	\newpage
+ 	\section*{\centering \underline{Report on Use of AI}}
+ 	
+ 	\begin{enumerate}
+ 		\item OpenAI ChatGPT
+ 		\begin{description}
+ 			\item[Query1:] \textless Please explain to me the use of Pareto optimization in short\textgreater
+ 			\item[Output:]\textless Pareto optimization is used to make the best trade-offs when you have multiple conflicting objectives.
+ 			Instead of finding one “perfect” solution, it identifies Pareto-optimal solutions where you can’t improve one objective without worsening another. This gives you a set of efficient options (the Pareto front) to choose from based on your priorities.
+ 			In short: it helps you choose among the best possible compromises when goals conflict.\textgreater
+ 		\end{description}	
+ 		
+ 		\item OpenAI ChatGPT
+ 		\begin{description}
+ 			\item[Query1:] \textless Please help me find some references on space elevators from the past few years.\textgreater
+ 			\item[Output:]\textless Here are some recent (last few years) references and sources on space elevators you can use for research or further reading:
+ 			Academic / Technical References
+ 			Acta Astronautica (2023): Space elevator tether materials: An overview of the current candidates — A review of progress in materials (e.g., graphene, nanotubes) necessary for space-elevator tethers.
+ 			International Space Elevator Consortium (ISEC) 2024–2025 publications:
+ 			• Apex Anchor: Full-Service Logistics Transportation Node at Top of Gravity Well (2024)
+ 			• Various papers from the 2025 International Astronautical Congress, including studies on station attachment, lunar supply strategies, commercial sustainability frameworks, and planetary defence concepts.\textgreater
+ 		\end{description}	
+ 		
+ 		\item OpenAI ChatGPT
+ 		\begin{description}
+ 			\item[Query1:] \textless Please help me summarize the types of rocket propellant fuels nowadays\textgreater
+ 			\item[Output:]\textless Modern rocket propellants fall into five main types:
+ 			Liquid propellants – liquid fuel and oxidizer (e.g., LOX/kerosene, LOX/hydrogen, LOX/methane)
+ 			Solid propellants – fuel and oxidizer mixed into a solid grain
+ 			Hybrid propellants – solid fuel with a liquid or gas oxidizer
+ 			Hypergolic propellants – ignite on contact, used for spacecraft maneuvering
+ 			Electric propellants – use electricity (ion/Hall thrusters) for very efficient, low-thrust space propulsion\textgreater
+ 		\end{description}	
+ 		
+ 		\item OpenAI ChatGPT
+ 		\begin{description}
+ 			\item[Query1:] \textless Please introduce the use of LCA in the aerospace field\textgreater
+ 			\item[Output:]\textless Life Cycle Assessment (LCA) in the aerospace field is used to quantify environmental impacts (e.g., $CO_2 $emissions, energy use, resource depletion) over an aircraft’s or spacecraft’s entire life cycle—including raw material extraction, manufacturing, operation (fuel burn or propulsion), maintenance, and disposal or recycling.
+ 			It is used to:
+ 			Compare propulsion systems and fuels
+ 			Evaluate lightweight materials and manufacturing processes
+ 			Support eco-design and sustainability regulations
+ 			Guide decisions for greener aviation and space missions
+ 			In short: LCA supports environmentally informed design and policy decisions in aerospace.\textgreater
+ 		\end{description}	
+ 	\end{enumerate}
+ 	
+\end{document}
+\end
